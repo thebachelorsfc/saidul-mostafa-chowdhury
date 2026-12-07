@@ -565,6 +565,129 @@
       .hdot::before{content:"";width:9px;height:9px;flex:none;box-sizing:border-box;border-radius:50%;border:1.5px solid rgba(230,185,63,.85);background:transparent;transition:all .35s}
       .hdot.on{width:32px;border-radius:50%;background:transparent;transform:none}
       .hdot.on::before{width:22px;border-radius:999px;background:#e6b93f}
+
+/* ================================================================
+   PREVIEW REDESIGN 2026-12-07 — "The Monograph"
+   Design layer only. No content, structure or script changes.
+   One ink, one paper, one gold. Costumes off, discipline on.
+   ================================================================ */
+
+/* --- one world: every dark chapter shares the same ink --- */
+.opening,.closing{
+  background:#0a1122;
+}
+.w-teacher,.w-founder,.w-captain,.mind{
+  background:#0b1428;
+  --wsoft:#ccd6e4;
+}
+.w-teacher{--wacc:#f0b64a}
+.w-founder{--wacc:#e6b93f}
+.w-captain{--wacc:#a5dcb2}
+.mind{--wacc:#c4a6f7;--wsoft:#d8cfef}
+#top{background-image:none}
+#top::after{display:none}
+.paper{background-image:none}
+
+/* --- the name: confident solid gold, no shimmer --- */
+h1.name{font-size:clamp(2.7rem,9vw,5.4rem);letter-spacing:-.015em}
+.name .gold,.hero-tag{
+  animation:none;
+}
+.name .gold{
+  background:none;-webkit-background-clip:initial;background-clip:initial;
+  color:#eec95c;-webkit-text-fill-color:#eec95c;
+}
+.hero-tag{
+  display:block;border:0;background:none;padding:0;border-radius:0;
+  letter-spacing:.16em;
+}
+.opening{min-height:84svh}
+.scroll-cue .arr{animation:none}
+.hslide img{animation:none}
+
+/* --- hero frame: one thin line, one honest shadow --- */
+.hcar{
+  border-radius:14px;border:1px solid rgba(230,185,63,.45);
+  box-shadow:0 22px 44px -20px rgba(0,0,0,.6);
+}
+.hcap-item{letter-spacing:.12em;opacity:.68}
+
+/* --- section chrome: numbers and gradient bars off --- */
+#story .kicker::before,.world .kicker::before,#mind .kicker::before,
+#offduty .kicker::before,#journey .kicker::before,#works .kicker::before,
+#ask .kicker::before,#skills .skills-k::before{
+  content:"";width:28px;height:2px;border-radius:2px;
+  background:currentColor;opacity:.85;flex:none;
+}
+.kicker{gap:11px}
+h2.chapter{font-size:clamp(2rem,5.4vw,2.9rem)}
+h2.chapter::after{
+  width:44px;height:3px;border-radius:2px;margin-top:16px;
+  background:var(--gold);
+}
+.paper h2.chapter::after{background:#b98a1e}
+.world-word{font-size:clamp(2.4rem,7.5vw,4.4rem);letter-spacing:-.01em}
+section{padding:88px 0}
+
+/* --- cards: flat, hairline, one radius --- */
+.g-card,.work,.od-card,.thesis{
+  border:1px solid #e7dcbf;border-radius:14px;
+  box-shadow:0 1px 2px rgba(20,16,4,.05);
+}
+.g-card::before{display:none}
+.g-card:hover,.work:hover,.tile:hover,.article-panel:hover{
+  transform:none;box-shadow:0 1px 2px rgba(20,16,4,.05);
+}
+.work.open{border-color:#b98a1e;box-shadow:0 1px 2px rgba(20,16,4,.05)}
+.work:hover .work-img{transform:none}
+.tile{
+  background:transparent;border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;box-shadow:none;
+}
+.letter-panel,.list-box{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;
+}
+.role-chip{box-shadow:none}
+.cap-photo img,.hero-photo img{border-radius:14px}
+
+/* --- timeline: solid rule, quiet nodes --- */
+.tl::before{background:#ddd0ab;box-shadow:none}
+.tl::after{background:#b98a1e}
+.tl-node{
+  background:#fff;border:1px solid #e7dcbf;border-radius:14px;
+  box-shadow:0 1px 2px rgba(20,16,4,.05);
+}
+.tl-node.active{
+  background:#fffdf4;border-color:#b98a1e;border-left:4px solid #e6b93f;
+  box-shadow:0 1px 2px rgba(20,16,4,.05);
+}
+.tl-node.active::before{animation:none}
+.tl-panel{background:#fff;box-shadow:0 1px 2px rgba(20,16,4,.05)}
+.tl-panel::before{background:#b98a1e}
+
+/* --- voice + article: solid ink, flat gold --- */
+.voice{background:#0c1b3a;border-radius:16px;box-shadow:none}
+.article-panel{
+  background:#fffbeb;border:1px solid #e3cf8f;border-radius:12px;
+}
+
+/* --- chrome details: solid gold only --- */
+#pbarFill,.pbar-fill{background:#e6b93f}
+::-webkit-scrollbar-thumb{background:#8a6410}
+.c-med:hover{box-shadow:none}
+.c-med .ring{background:rgba(230,185,63,.07)}
+header.nav{box-shadow:0 1px 0 rgba(230,185,63,.25)}
+
+/* --- motion: one quiet reveal, nothing else performs --- */
+.rv{transform:translateY(14px);filter:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+
+/* --- preview fix: no drop caps in About (the gold I-slab read as a stray bar) --- */
+body:not(.bn) #story .lead::first-letter{
+  font-family:inherit;font-weight:inherit;font-size:inherit;
+  float:none;line-height:inherit;padding:0;color:inherit;
+}
+
 </style>
   <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="canonical" href="https://saidul-mostafa-chowdhury.vercel.app/" />
