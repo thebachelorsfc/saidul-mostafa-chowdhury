@@ -706,14 +706,14 @@ body:not(.bn) #story .lead::first-letter{
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ===== Peacock locked hero (preview v8) =====
+/* ===== Peacock locked hero (preview v9) — stage outside page structure, fixed to screen =====
    Peacock FIXED behind the whole page, never moves, never disappears.
    All information scrolls over it on translucent panels. */
 .opening.pk-stage{
   --pk-bg:#E2E8E1; --pk-ghost:#9aa79a; --pk-ink:#10201F;
   --pk-ease:cubic-bezier(.2,.7,.1,1);
-  position:fixed; top:61px; left:0; right:0; z-index:0;
-  height:calc(100svh - 61px); min-height:520px;
+  position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:0;
+  height:100svh !important; min-height:520px;
   padding:0; overflow:hidden; isolation:isolate;
   background:var(--pk-bg); color:var(--pk-ink);
 }
@@ -757,25 +757,27 @@ body:not(.bn) #story .lead::first-letter{
   opacity:0; transform:translateY(22px);
   transition:opacity .9s var(--pk-ease), transform .9s var(--pk-ease);
 }
-.opening.pk-stage.is-revealed ~ .pk-info .pk-card{opacity:1; transform:none}
+body.pk-revealed .pk-card{opacity:1; transform:none}
 .pk-info .name{color:#0c1a19 !important; margin:0; max-width:11em}
 .pk-info .name .gold{color:#7d5a06 !important}
 .pk-info .essence{color:#24352f !important}
 .pk-info .hero-tag{color:#174a96 !important}
 .pk-info .scroll-cue{color:#f3f0e7; margin-top:30px; text-shadow:0 1px 14px rgba(8,20,19,.65),0 1px 3px rgba(8,20,19,.8);
   opacity:0; transition:opacity .9s var(--pk-ease) 1.6s}
-.opening.pk-stage.is-revealed ~ .pk-info .scroll-cue{opacity:1}
+body.pk-revealed .pk-info .scroll-cue{opacity:1}
 /* word-by-word animation, like the live site */
 .pk-w{display:inline-block; opacity:0; transform:translateY(14px); filter:blur(4px);
   transition:opacity .55s var(--pk-ease), transform .55s var(--pk-ease), filter .55s var(--pk-ease);
   transition-delay:calc(150ms + var(--i,0) * 75ms)}
-.opening.pk-stage.is-revealed ~ .pk-info .pk-w{opacity:1; transform:none; filter:none}
+body.pk-revealed .pk-w{opacity:1; transform:none; filter:none}
 /* rest of the site: translucent sheet, peacock stays visible behind it */
 .pk-rest{position:relative; z-index:2;
   background:rgba(8,14,28,.40);
   border-radius:28px 28px 0 0; box-shadow:0 -24px 60px rgba(4,8,18,.45); margin-top:-28px}
 .pk-rest .hero-photo{margin:0 auto; padding:60px 22px 10px}
+main{position:relative; z-index:1}
 .pk-rest :is(h2,h3,.copy,.kicker){text-shadow:0 1px 12px rgba(4,8,18,.6)}
+.pk-ver{position:fixed; left:10px; bottom:10px; z-index:70; pointer-events:none; font-family:"JetBrains Mono",monospace; font-size:9px; letter-spacing:.14em; color:rgba(16,32,31,.55); background:rgba(243,240,231,.55); padding:3px 8px; border-radius:999px}
 footer{position:relative; z-index:2; background:rgba(8,14,28,.58) !important}
 @media (prefers-reduced-motion:reduce){
   .pk-card,.pk-w,.pk-word,.pk-info .scroll-cue{transition:none !important}
@@ -829,15 +831,16 @@ footer{position:relative; z-index:2; background:rgba(8,14,28,.58) !important}
       </div>
     </header>
 
-    <main>
+    <section class="opening pk-stage" id="top" data-acc="#e6b93f">
+  <video class="pk-video" id="pkVideo" src="https://thinkingods.com/demos/peacock-hero/hero.mp4" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
+  <div class="pk-word" aria-hidden="true">CHOWDHURY</div>
+  <div class="pk-overlay" aria-hidden="true"></div>
+  <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
+</section>
+<div class="pk-ver">PREVIEW v9</div>
+<main>
       <!-- ================= OPENING ================= -->
-      <section class="opening pk-stage" id="top" data-acc="#e6b93f">
-        <video class="pk-video" id="pkVideo" src="https://thinkingods.com/demos/peacock-hero/hero.mp4" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
-        <div class="pk-word" aria-hidden="true">CHOWDHURY</div>
-        <div class="pk-overlay" aria-hidden="true"></div>
-        <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
-      </section>
-      <div class="pk-info">
+            <div class="pk-info">
         <div class="wrap">
           <div class="pk-card">
             <h1 class="name disp rv in"><span data-i18n="name1"><span class="pk-w" style="--i:0">Saidul</span> <span class="pk-w" style="--i:1">Mostafa</span></span><br /><span class="gold" data-i18n="name2"><span class="pk-w" style="--i:2">Chowdhury</span></span></h1>
@@ -1805,7 +1808,7 @@ footer{position:relative; z-index:2; background:rgba(8,14,28,.58) !important}
     }catch(e){ /* keep CSS fallback colours */ }
   }
 
-  function reveal(){ stage.classList.add('is-revealed'); }
+  function reveal(){ stage.classList.add('is-revealed'); document.body.classList.add('pk-revealed'); }
   function fan(){ stage.classList.add('is-fanned'); }
 
   function tryPlay(){
@@ -1844,7 +1847,7 @@ footer{position:relative; z-index:2; background:rgba(8,14,28,.58) !important}
   setTimeout(reveal, 10000);
 
   replayBtn.addEventListener('click', function(){
-    stage.classList.remove('is-revealed','is-fanned','is-playing');
+    stage.classList.remove('is-revealed','is-fanned','is-playing'); document.body.classList.remove('pk-revealed');
     started = false;
     try{ video.currentTime = 0; }catch(e){}
     window.scrollTo({top:0, behavior:'smooth'});
