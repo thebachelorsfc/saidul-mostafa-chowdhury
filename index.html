@@ -706,7 +706,7 @@ body:not(.bn) #story .lead::first-letter{
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ===== Peacock locked hero (preview v6) =====
+/* ===== Peacock locked hero (preview v7) =====
    Peacock FIXED behind the whole page, never moves, never disappears.
    All information scrolls over it on translucent panels. */
 .opening.pk-stage{
@@ -772,10 +772,10 @@ body:not(.bn) #story .lead::first-letter{
 .opening.pk-stage.is-revealed ~ .pk-info .pk-w{opacity:1; transform:none; filter:none}
 /* rest of the site: translucent sheet, peacock stays visible behind it */
 .pk-rest{position:relative; z-index:2;
-  background:rgba(8,14,28,.70);
+  background:rgba(8,14,28,.52);
   border-radius:28px 28px 0 0; box-shadow:0 -24px 60px rgba(4,8,18,.45); margin-top:-28px}
 .pk-rest .hero-photo{margin:0 auto; padding:60px 22px 10px}
-footer{position:relative; z-index:2; background:rgba(8,14,28,.82) !important}
+footer{position:relative; z-index:2; background:rgba(8,14,28,.68) !important}
 @media (prefers-reduced-motion:reduce){
   .pk-card,.pk-w,.pk-word,.pk-info .scroll-cue{transition:none !important}
 }
@@ -783,7 +783,7 @@ footer{position:relative; z-index:2; background:rgba(8,14,28,.82) !important}
   .pk-video{object-position:50% 24%}
   .pk-word{font-size:16.5vw; top:7%}
   .pk-info{align-items:flex-start}
-  .pk-info .wrap{padding-top:13svh}
+  .pk-info .wrap{padding-top:10svh}
   .pk-card{padding:24px 22px 20px; border-radius:24px}
   .pk-info .name{font-size:clamp(2rem,10.5vw,2.9rem)}
   .pk-info .essence{font-size:1rem}
@@ -1842,7 +1842,7 @@ footer{position:relative; z-index:2; background:rgba(8,14,28,.82) !important}
   video.addEventListener('error', function(){ stage.classList.add('is-playing'); reveal(); }, true);
 
   /* last-resort: never leave his information hidden forever */
-  setTimeout(reveal, 25000);
+  setTimeout(reveal, 10000);
 
   replayBtn.addEventListener('click', function(){
     stage.classList.remove('is-revealed','is-fanned','is-playing');
