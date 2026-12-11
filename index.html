@@ -911,7 +911,6 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
   <video class="pk-video" id="pkVideo" src="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-hero-720.mp4" poster="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-poster.jpg" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
   <div class="pk-overlay" aria-hidden="true"></div>
 </section>
-<button class="pk-replay pk-sound" id="pkSound" type="button" aria-label="Peacock sound on or off">🔇 SOUND</button>
 <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
 <main>
       <!-- ================= OPENING ================= -->
@@ -1991,48 +1990,5 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
 @media (min-width:901px){.pk-replay{right:22px; bottom:56px}}
 </style>
 
-<style>
-/* sound pill sits left of replay, both hero-only */
-.pk-sound{right:132px !important}
-@media (min-width:901px){.pk-sound{right:142px !important}}
-</style>
-<script>
-(function(){
-  var SB = 'https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-call.mp3';
-  var video = document.getElementById('pkVideo');
-  var soundBtn = document.getElementById('pkSound');
-  var replayBtn = document.getElementById('pkReplay');
-  if(!video || !soundBtn) return;
-  var audio = new Audio(); audio.preload = 'none'; audio.volume = 0.8;
-  var soundOn = false, playedThisIntro = false;
-  window.__pkSound = {get on(){return soundOn}, get played(){return playedThisIntro}, audio: audio};
-  function label(){
-    var bn = /english/i.test((document.getElementById('langLabel')||{}).textContent || '');
-    soundBtn.textContent = (soundOn ? '🔊 ' : '🔇 ') + (bn ? 'শব্দ' : 'SOUND');
-  }
-  function playCall(){
-    if(!soundOn || playedThisIntro) return;
-    playedThisIntro = true;
-    if(!audio.src) audio.src = SB;
-    try{ audio.currentTime = 0; }catch(e){}
-    var p = audio.play(); if(p && p.catch) p.catch(function(){});
-  }
-  video.addEventListener('timeupdate', function(){
-    if(video.currentTime >= 5.6) playCall();
-  });
-  soundBtn.addEventListener('click', function(){
-    soundOn = !soundOn; label();
-    if(soundOn){
-      if(video.currentTime >= 5.6 || video.ended){ playedThisIntro = false; playCall(); }
-    } else { audio.pause(); }
-  });
-  if(replayBtn) replayBtn.addEventListener('click', function(){
-    soundOn = true; playedThisIntro = false; label();
-  });
-  var langLabel = document.getElementById('langLabel');
-  if(langLabel) new MutationObserver(label).observe(langLabel, {childList:true, characterData:true, subtree:true});
-  label();
-})();
-</script>
 </body>
 </html>
