@@ -809,6 +809,41 @@ footer{position:relative; z-index:2; background:transparent !important}
 }
 </style>
 
+
+<style>
+/* ===== v11 polish: softer headings, premium cards, scroll entrance ===== */
+.pk-rest section.paper :is(h2.chapter,h3){color:#333a4d !important; font-weight:600 !important}
+.pk-rest section:not(.paper) :is(h2.chapter,h3){font-weight:650 !important}
+.pk-rest section .wrap, footer .wrap{
+  backdrop-filter:blur(10px) saturate(1.12); -webkit-backdrop-filter:blur(10px) saturate(1.12);
+  box-shadow:0 28px 64px rgba(4,10,20,.38), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pk-rest section:not(.paper) .wrap, footer .wrap{
+  background:linear-gradient(160deg, rgba(18,27,48,.60), rgba(8,14,28,.46));
+  border:1px solid rgba(230,185,63,.32);
+}
+.pk-rest section.paper .wrap{
+  background:linear-gradient(160deg, rgba(250,245,232,.84), rgba(240,231,210,.72));
+  border:1px solid rgba(122,82,0,.30);
+}
+.pk-rest .work{
+  background:rgba(255,255,255,.66) !important;
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(122,82,0,.18) !important; border-radius:20px;
+  box-shadow:0 14px 34px rgba(60,44,8,.14), inset 0 1px 0 rgba(255,255,255,.7);
+  transition:transform .25s cubic-bezier(.2,.7,.1,1), box-shadow .25s ease;
+}
+.pk-rest .work:active{transform:scale(.99)}
+/* section cards rise in smoothly while scrolling */
+body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
+  opacity:0; transform:translateY(36px);
+  transition:opacity .85s cubic-bezier(.22,.8,.3,1), transform .85s cubic-bezier(.22,.8,.3,1);
+}
+body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){
+  body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{opacity:1; transform:none; transition:none}
+}
+</style>
 </head>
   <body>
     <div class="pbar" aria-hidden="true"><div class="pbar-fill" id="pbarFill"></div></div>
@@ -849,11 +884,10 @@ footer{position:relative; z-index:2; background:transparent !important}
 
     <section class="opening pk-stage" id="top" data-acc="#e6b93f">
   <video class="pk-video" id="pkVideo" src="https://thinkingods.com/demos/peacock-hero/hero.mp4" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
-  <div class="pk-word" aria-hidden="true">CHOWDHURY</div>
   <div class="pk-overlay" aria-hidden="true"></div>
   <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
 </section>
-<div class="pk-ver">PREVIEW v10</div>
+<div class="pk-ver">PREVIEW v11</div>
 <main>
       <!-- ================= OPENING ================= -->
             <div class="pk-info">
@@ -1884,5 +1918,18 @@ footer{position:relative; z-index:2; background:transparent !important}
 })();
 </script>
 
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  document.body.classList.add('pk-anim');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('pk-in'); io.unobserve(e.target); }
+    });
+  }, {threshold:.08, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.pk-rest section .wrap, footer .wrap').forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
