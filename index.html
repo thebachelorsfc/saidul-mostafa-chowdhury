@@ -910,8 +910,8 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
     <section class="opening pk-stage" id="top" data-acc="#e6b93f">
   <video class="pk-video" id="pkVideo" src="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-hero-720.mp4" poster="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-poster.jpg" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
   <div class="pk-overlay" aria-hidden="true"></div>
-  <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
 </section>
+<button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
 <main>
       <!-- ================= OPENING ================= -->
             <div class="pk-info">
@@ -1983,5 +1983,11 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
   onScroll();
 })();
 </script>
+
+<style>
+/* replay must sit above the scrolling content to be tappable */
+.pk-replay{position:fixed !important; z-index:65; right:16px; bottom:48px}
+@media (min-width:901px){.pk-replay{right:22px; bottom:56px}}
+</style>
 </body>
 </html>
