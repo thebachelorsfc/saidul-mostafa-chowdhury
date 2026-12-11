@@ -873,7 +873,7 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
     {"@context":"https://schema.org","@type":"ProfilePage","url":"https://saidul-mostafa-chowdhury.vercel.app/","name":"Saidul Mostafa Chowdhury","mainEntity":{"@type":"Person","name":"Saidul Mostafa Chowdhury","url":"https://saidul-mostafa-chowdhury.vercel.app/","jobTitle":"Assistant Teacher (English)","worksFor":{"@type":"Organization","name":"Madrasha Khairul Ummah"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Port City International University"},"sameAs":["https://www.linkedin.com/in/saidulmostafachowdhury","https://orcid.org/0009-0004-2667-2187","https://www.facebook.com/SaidulMostafaChowdhury","https://bachelors-fc.vercel.app"]}}
     </script>
 <link rel="preconnect" href="https://gpjkjrvxacgojwmfukdy.supabase.co">
-<link rel="preload" as="image" fetchpriority="high" href="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-poster.webp">
+<link rel="preload" as="image" fetchpriority="high" href="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/port-poster.webp">
 </head>
   <body>
     <div class="pbar" aria-hidden="true"><div class="pbar-fill" id="pbarFill"></div></div>
@@ -913,7 +913,7 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
     </header>
 
     <section class="opening pk-stage" id="top" data-acc="#e6b93f">
-  <video class="pk-video" id="pkVideo" src="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-hero-720.mp4" poster="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/peacock-poster.webp" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
+  <video class="pk-video" id="pkVideo" src="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/port-hero-720.mp4" poster="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/port-poster.webp" muted autoplay playsinline preload="auto" crossorigin="anonymous"></video>
   <div class="pk-overlay" aria-hidden="true"></div>
 </section>
 <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
@@ -1860,7 +1860,7 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
      FAN_OPEN  : second when the giant word fades away (fan full)
      Clip is 8.08s. Change these two numbers if the fan in the
      clip opens at a different second.                          */
-  var REVEAL_AT = 6.0;
+  var REVEAL_AT = 5.0;
   var FAN_OPEN  = 7.0;
 
   var stage = document.getElementById('top');
@@ -1995,27 +1995,8 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
 @media (min-width:901px){.pk-replay{right:22px; bottom:56px}}
 </style>
 
-
-<style>
-#animalBg{position:fixed;inset:0;width:100%;height:100svh;object-fit:cover;z-index:0}
-#pkVideo{display:none}
-.opening.pk-stage{background:transparent!important}
-.pk-overlay{display:none!important}
-</style>
-<script>
-(function(){
- var base='https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/animal-';
- var q=new URLSearchParams(location.search).get('animal')||'falcon';
- if(['falcon','lion','horse'].indexOf(q)<0)q='falcon';
- var v=document.createElement('video');v.id='animalBg';
- v.src=base+q+'.mp4';v.muted=true;v.autoplay=true;v.loop=true;v.playsInline=true;
- document.body.insertBefore(v,document.body.firstChild);
- var tag=document.createElement('div');
- tag.textContent='PREVIEW — '+q.toUpperCase();
- tag.style.cssText='position:fixed;left:10px;bottom:10px;z-index:999;background:#7d5a06;color:#fff;font:600 12px sans-serif;padding:4px 10px;border-radius:999px';
- document.body.appendChild(tag);
- setTimeout(function(){document.body.classList.add('pk-revealed');},1200);
-})();
-</script>
+<style>.pk-credit{position:fixed;left:14px;bottom:14px;z-index:65;font:500 12px/1.4 system-ui,sans-serif;color:#f5f1e6;background:rgba(8,14,28,.45);backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;border:1px solid rgba(230,185,63,.35);transition:opacity .5s}.pk-credit a{color:#e6b93f;text-decoration:none;font-weight:600}.pk-credit.pk-hide{opacity:0;pointer-events:none}</style>
+<div class="pk-credit" id="pkCredit">Video: <a href="https://facebook.com/emoesteker" target="_blank" rel="noopener">Esteker Emo</a></div>
+<script>addEventListener('scroll',function(){document.getElementById('pkCredit').classList.toggle('pk-hide',scrollY>innerHeight*.55)},{passive:true});</script>
 </body>
 </html>
