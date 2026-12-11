@@ -844,6 +844,15 @@ body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{opaci
   body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{opacity:1; transform:none; transition:none}
 }
 </style>
+
+<style>
+/* v12: crisp professional text + copyright inside contact card */
+body{-webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
+.pk-rest :is(h2,h3,.copy,.kicker){text-shadow:none !important}
+.pk-copy{text-align:center; margin:30px 0 4px; padding-top:22px;
+  border-top:1px solid rgba(230,185,63,.28);
+  color:rgba(245,241,230,.85); font-size:.92rem; letter-spacing:.02em}
+</style>
 </head>
   <body>
     <div class="pbar" aria-hidden="true"><div class="pbar-fill" id="pbarFill"></div></div>
@@ -887,7 +896,7 @@ body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{opaci
   <div class="pk-overlay" aria-hidden="true"></div>
   <button class="pk-replay" id="pkReplay" type="button">↺ REPLAY</button>
 </section>
-<div class="pk-ver">PREVIEW v11</div>
+<div class="pk-ver">PREVIEW v12</div>
 <main>
       <!-- ================= OPENING ================= -->
             <div class="pk-info">
@@ -1338,16 +1347,13 @@ body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{opaci
               <span class="cl" style="white-space:normal;line-height:1.25">Youth<br />Protection</span>
             </a>
           </div>
+                  <p class="pk-copy">Copyright © 2026. All Rights Reserved by Saidul Mostafa Chowdhury.</p>
         </div>
       </section>
           </div>
     </main>
 
-    <footer>
-      <div class="foot-in" style="justify-content:center;text-align:center">
-        <span>Copyright © 2026. All Rights Reserved by Saidul Mostafa Chowdhury.</span>
-      </div>
-    </footer>
+    
 
     <script>
       (function(){
