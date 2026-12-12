@@ -700,7 +700,7 @@ body:not(.bn) #story .lead::first-letter{
 <meta name="twitter:title" content="Saidul Mostafa Chowdhury — Assistant Teacher (English) | Founder, The Bachelors FC" />
 <meta name="twitter:description" content="Saidul Mostafa Chowdhury is an Assistant Teacher (English) at Madrasha Khairul Ummah, Chattogram; a B.A. (Hons) in English Language and Literature graduate of Port City International University (PCIU); and the Founder and Captain of The Bachelors FC, Khulshi." />
 <meta name="twitter:image" content="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/players/player-r9m5suyamvwej3jx.jpg" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "#person", "name": "Saidul Mostafa Chowdhury", "url": "https://saidul-mostafa-chowdhury.vercel.app/", "image": "https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/players/player-r9m5suyamvwej3jx.jpg", "description": "Assistant Teacher (English) at Madrasha Khairul Ummah, Chattogram; B.A. (Hons) in English Language and Literature, Port City International University (PCIU); Founder and Captain of The Bachelors FC.", "disambiguatingDescription": "English teacher and football club founder based in Chattogram, Bangladesh, educated at Port City International University.", "jobTitle": "Assistant Teacher (English)", "worksFor": {"@type": "Organization", "name": "Madrasha Khairul Ummah"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Port City International University"}, "address": {"@type": "PostalAddress", "addressLocality": "Chattogram", "addressCountry": "BD"}, "knowsLanguage": ["Bengali", "English", "Hindi", "Arabic"], "founderOf": {"@type": "SportsTeam", "@id": "https://bachelors-fc.vercel.app/#team", "name": "The Bachelors FC", "url": "https://bachelors-fc.vercel.app/"}, "sameAs": ["https://www.linkedin.com/in/saidulmostafachowdhury", "https://orcid.org/0009-0004-2667-2187", "https://www.facebook.com/SaidulMostafaChowdhury", "https://bachelors-fc.vercel.app"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "#person", "name": "Saidul Mostafa Chowdhury", "url": "https://saidul-mostafa-chowdhury.vercel.app/", "image": "https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/players/player-r9m5suyamvwej3jx.jpg", "description": "Assistant Teacher (English) at Madrasha Khairul Ummah, Chattogram; B.A. (Hons) in English Language and Literature, Port City International University (PCIU); Founder and Captain of The Bachelors FC.", "disambiguatingDescription": "English teacher and football club founder based in Chattogram, Bangladesh, educated at Port City International University.", "jobTitle": "Assistant Teacher (English)", "worksFor": {"@type": "Organization", "name": "Madrasha Khairul Ummah"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Port City International University"}, "address": {"@type": "PostalAddress", "addressLocality": "Chattogram", "addressCountry": "BD"}, "knowsLanguage": ["Bengali", "English", "Hindi"], "founderOf": {"@type": "SportsTeam", "@id": "https://bachelors-fc.vercel.app/#team", "name": "The Bachelors FC", "url": "https://bachelors-fc.vercel.app/"}, "sameAs": ["https://www.linkedin.com/in/saidulmostafachowdhury", "https://orcid.org/0009-0004-2667-2187", "https://www.facebook.com/SaidulMostafaChowdhury", "https://bachelors-fc.vercel.app"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
@@ -863,10 +863,14 @@ body{-webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
   backdrop-filter:none; -webkit-backdrop-filter:none}
 .pk-card{backdrop-filter:blur(10px) saturate(1.12); -webkit-backdrop-filter:blur(10px) saturate(1.12)}
 body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
-  transform:translateY(20px);
-  transition:opacity .6s cubic-bezier(.22,.8,.3,1), transform .6s cubic-bezier(.22,.8,.3,1);
+  transform:translateY(38px) scale(.982);
+  filter:blur(5px);
+  transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1), filter 1s cubic-bezier(.16,1,.3,1);
+  will-change:opacity,transform,filter;
 }
-.pk-rest .rv{transition-duration:.55s}
+body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{filter:blur(0)}
+.pk-rest .rv{transition-duration:.85s;transition-timing-function:cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion: reduce){body.pk-anim .pk-rest section .wrap{filter:none;transform:none;transition:none}}
 </style>
 
     <script type="application/ld+json">
@@ -960,36 +964,6 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
             <h2 class="chapter disp rv" data-i18n="storyTitle">About Me</h2>
             <p class="lead rv" data-i18n="storyP1">I serve as an <strong>Assistant Teacher (English)</strong> at <strong>Madrasha Khairul Ummah</strong> in Chattogram, where I have taught students from <strong>Grades 3 to 10</strong> since <strong>April 2026</strong>. I hold a <strong>B.A. (Hons) in English Language and Literature</strong> from <strong>Port City International University</strong> (Class of 2026), and I am the <strong>Founder and Captain</strong> of <strong>The Bachelors FC</strong>. Alongside teaching and football, I remain actively engaged in community and youth work in Chittagong.</p>
             <p class="lead rv" data-i18n="storyP2">This page presents a concise record of my professional experience, education, skills and community engagements.</p>
-          </div>
-          <div class="glance rv">
-            <div class="g-card">
-              <span class="g-ic" style="background:#14532d"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19a2 2 0 012-2h13"/></svg></span>
-              <div><div class="gk" data-i18n="g1K">By day</div><div class="gv" data-i18n="g1V">The Teacher</div><div class="gs" data-i18n="g1S">Assistant Teacher (English) · Madrasha Khairul Ummah</div></div>
-            </div>
-            <div class="g-card">
-              <span class="g-ic" style="background:#0d1f4b"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><circle cx="12" cy="12" r="3.4"/></svg></span>
-              <div><div class="gk" data-i18n="g2K">At heart</div><div class="gv" data-i18n="g2V">The Founder</div><div class="gs" data-i18n="g2S">The Bachelors FC · est. 2026, Khulshi</div></div>
-            </div>
-            <div class="g-card">
-              <span class="g-ic" style="background:#166534"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13"/><path d="M3 21h18M12 4v13"/></svg></span>
-              <div><div class="gk" data-i18n="g3K">In goal</div><div class="gv" data-i18n="g3V">The Captain</div><div class="gs" data-i18n="g3S">Goalkeeper · Jersey No. 99 · Club captain</div></div>
-            </div>
-            <div class="g-card">
-              <span class="g-ic" style="background:#4c1d95"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
-              <div><div class="gk" data-i18n="g4K">In mind</div><div class="gv" data-i18n="g4V">INTJ-A</div><div class="gs" data-i18n="g4S">“The Architect” · 16Personalities, Nov 2026</div></div>
-            </div>
-            <div class="g-card">
-              <span class="g-ic" style="background:#365314"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-              <div><div class="gk" data-i18n="g5K">Roots</div><div class="gv" data-i18n="g5V">Satkania, Chittagong</div><div class="gs" data-i18n="g5S">Born in Satkania · I live and work in Chittagong City</div></div>
-            </div>
-            <div class="g-card">
-              <span class="g-ic" style="background:#155e75"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
-              <div><div class="gk" data-i18n="g6K">Languages</div><div class="gv" data-i18n="g6V">Bengali · English · Hindi · Arabic</div><div class="gs" data-i18n="g6S">Bengali — Native · English — Professional working proficiency (Duolingo English Score 129) · Hindi — Working knowledge (listening/speaking) · Arabic — Spoken</div></div>
-            </div>
-            <div class="g-card">
-              <span class="g-ic" style="background:#1e3a5f"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.5"/><path d="M22 9v6"/></svg></span>
-              <div><div class="gk" data-i18n="g7K">Education</div><div class="gv" data-i18n="g7V">B.A. English, PCIU</div><div class="gs" data-i18n="g7S">English Language and Literature · Class of 2026</div></div>
-            </div>
           </div>
 
           <div class="thesis rv">
@@ -1333,7 +1307,7 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
                 <h3 data-i18n="qa6Q">Where did you study?</h3>
               </button>
               <div class="work-body"><div class="work-body-in">
-                <p class="qa-a" data-i18n="qa6A">Port City International University (PCIU), Chittagong, where I completed a B.A. in English Language and Literature (Class of 2026). My undergraduate thesis, “Virtue on Trial: Exploring Ethical Dilemmas in Hardy's Tess of the d'Urbervilles”, was supervised by Md. Rashed Khan Milon. I originate from Satkania and am based in Chittagong. My languages are Bengali (native), English (professional working proficiency; Duolingo English Score 129), Hindi (working knowledge) and Arabic (spoken).</p>
+                <p class="qa-a" data-i18n="qa6A">Port City International University (PCIU), Chittagong, where I completed a B.A. in English Language and Literature (Class of 2026). My undergraduate thesis, “Virtue on Trial: Exploring Ethical Dilemmas in Hardy's Tess of the d'Urbervilles”, was supervised by Md. Rashed Khan Milon. I originate from Satkania and am based in Chittagong. My languages are Bengali (native), English (professional working proficiency; Duolingo English Score 129), Hindi (working knowledge).</p>
               </div></div>
             </article>
           </div>
@@ -1490,7 +1464,7 @@ body.pk-anim .pk-rest section .wrap, body.pk-anim footer .wrap{
             qa5K:"The mind", qa5Q:"What is your personality type?",
             qa5A:"My personality type, as assessed by 16Personalities, is INTJ-A — “The Architect”.",
             qa6K:"The student years", qa6Q:"Where did you study?",
-            qa6A:"Port City International University (PCIU), Chittagong, where I completed a B.A. in English Language and Literature (Class of 2026). My undergraduate thesis, “Virtue on Trial: Exploring Ethical Dilemmas in Hardy's Tess of the d'Urbervilles”, was supervised by Md. Rashed Khan Milon. I originate from Satkania and am based in Chittagong. My languages are Bengali (native), English (professional working proficiency; Duolingo English Score 129), Hindi (working knowledge) and Arabic (spoken).",
+            qa6A:"Port City International University (PCIU), Chittagong, where I completed a B.A. in English Language and Literature (Class of 2026). My undergraduate thesis, “Virtue on Trial: Exploring Ethical Dilemmas in Hardy's Tess of the d'Urbervilles”, was supervised by Md. Rashed Khan Milon. I originate from Satkania and am based in Chittagong. My languages are Bengali (native), English (professional working proficiency; Duolingo English Score 129), Hindi (working knowledge).",
             mBarHint:"Select a bar, or a letter above, to view its interpretation in plain terms.",
             tlPrev:"← Previous", tlNext:"Next →",
             odKicker:"Personal", odTitle:"Interests",
