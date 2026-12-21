@@ -877,7 +877,7 @@ body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{filte
     {"@context":"https://schema.org","@type":"ProfilePage","url":"https://saidul-mostafa-chowdhury.vercel.app/","name":"Saidul Mostafa Chowdhury","mainEntity":{"@type":"Person","name":"Saidul Mostafa Chowdhury","alternateName":"সাইদুল মোস্তফা চৌধুরী","url":"https://saidul-mostafa-chowdhury.vercel.app/","jobTitle":"Assistant Teacher (English)","worksFor":{"@type":"Organization","name":"Madrasha Khairul Ummah"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Port City International University"},"sameAs":["https://www.linkedin.com/in/saidulmostafachowdhury","https://orcid.org/0009-0004-2667-2187","https://www.facebook.com/SaidulMostafaChowdhury","https://bachelors-fc.vercel.app", "https://github.com/thebachelorsfc", "https://youth-protection.vercel.app", "https://zenodo.org/records/25155058", "https://zenodo.org/records/25197584"]}}
     </script>
 <link rel="preconnect" href="https://gpjkjrvxacgojwmfukdy.supabase.co">
-<link rel="preload" as="image" fetchpriority="high" href="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/falcon-poster.webp">
+<link rel="preload" as="image" fetchpriority="high" crossorigin="anonymous" href="https://gpjkjrvxacgojwmfukdy.supabase.co/storage/v1/object/public/gallery/personal/falcon-poster.webp">
 </head>
   <body>
     <div class="pbar" aria-hidden="true"><div class="pbar-fill" id="pbarFill"></div></div>
@@ -1963,10 +1963,10 @@ body.pk-anim .pk-rest section .wrap.pk-in, body.pk-anim footer .wrap.pk-in{filte
 (function(){
   var btns = document.querySelectorAll('.pk-replay');
   var label = document.getElementById('langLabel');
-  if(!btn || !label) return;
+  if(!btns.length || !label) return;
   function sync(){
     var bn = /english/i.test(label.textContent || '');
-    btn.textContent = bn ? '↺ আবার দেখুন' : '↺ REPLAY';
+    btns.forEach(function(btn){ btn.textContent = bn ? '↺ আবার দেখুন' : '↺ REPLAY'; });
   }
   new MutationObserver(sync).observe(label, {childList:true, characterData:true, subtree:true});
   sync();
